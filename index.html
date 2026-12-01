@@ -117,6 +117,20 @@ header h1{color:var(--ac)}
 .verMeta{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mu);align-items:center}
 .verActs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .verStats{margin-inline-start:auto;font-size:.78rem;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.upbox{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--bg)}
+.upTop{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.upName{font-weight:500;overflow-wrap:anywhere;font-size:.92rem}
+.upPct{color:var(--ac);font-variant-numeric:tabular-nums;font-weight:600}
+.upTrack{height:10px;border-radius:99px;background:var(--sf2);overflow:hidden}
+.upFill{display:block;height:100%;width:0;border-radius:99px;background:var(--ac);transition:width .25s ease}
+.upInfo{font-size:.82rem;color:var(--mu);font-variant-numeric:tabular-nums;min-height:1.2em}
+.upbox.err,.dlbar.err{border-color:var(--dg)}
+.upbox.err .upInfo,.dlbar.err .upInfo{color:var(--dg)}
+.upbox.err .upFill,.dlbar.err .upFill{background:var(--dg)}
+.upbox.ind .upFill,.dlbar.ind .upFill{width:35%!important}
+@media(prefers-reduced-motion:no-preference){.upbox.ind .upFill,.dlbar.ind .upFill{animation:upInd 1.1s ease-in-out infinite alternate}@keyframes upInd{from{margin-inline-start:0}to{margin-inline-start:65%}}}
+.dlbar{display:grid;gap:8px;position:fixed;left:50%;top:auto;right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(420px,92vw);padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--tx);box-shadow:0 8px 30px #0006;overflow:visible}
 </style>
 </head>
 <body>
@@ -138,8 +152,8 @@ header h1{color:var(--ac)}
 <div id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s);
-const L={ar:{title:'Geomathics',search:'ابحث في المواد والملفات والفيديوهات',subjects:'المواد',addSubject:'إضافة مادة',editSubject:'تعديل المادة',name:'اسم المادة',desc:'وصف (اختياري)',color:'اللون',icon:'الأيقونة',save:'حفظ',cancel:'إلغاء',del:'حذف',edit:'تعديل',delSubject:'حذف المادة وكل محتوياتها (%n)؟',delItem:'حذف هذا العنصر؟',addRes:'إضافة محتوى',file:'ملف',video:'فيديو',link:'رابط',note:'ملاحظة',resTitle:'العنوان',url:'الرابط',pick:'اختر ملفًا',versions:'النسخ',version:'نسخة',verLabel:'اسم النسخة (يظهر للطالب)',addVer:'إضافة نسخة',chooseVer:'اختر النسخة التي تريد فتحها',noSubjects:'لا توجد مواد بعد. أضف أول مادة للبدء.',noSubjectsS:'لا توجد مواد بعد.',noRes:'لا يوجد محتوى في هذه المادة.',all:'الكل',back:'كل المواد',admin:'وضع المشرف',student:'عرض الطالب',exp:'تصدير نسخة احتياطية (JSON)',imp:'استيراد نسخة احتياطية',imported:'تم استيراد البيانات',bad:'الملف غير صالح',results:'نتائج البحث',none:'لا توجد نتائج مطابقة',open:'فتح',download:'تنزيل',site:'فتح في الموقع',big:'الملف كبير جدًا (الحد 20 إلى 25 ميجابايت أونلاين)',items:'عنصر',noPrev:'لا توجد معاينة لهذا النوع. نزّل الملف لفتحه.',need:'اختر ملفًا أو أدخل رابطًا',ok:'تأكيد',text:'النص',up:'تحريك لأعلى',dn:'تحريك لأسفل',close:'إغلاق',saved:'تم الحفظ',vurl:'رابط يوتيوب أو فيميو، أو ارفع ملف فيديو',backup:'النسخ الاحتياطي',pw:'كلمة مرور المشرف',wrong:'كلمة المرور غير صحيحة',unlock:'دخول',ghHelp:'أنشئ Fine-grained token بصلاحية Contents: Read and write على هذا المستودع فقط. يُحفظ في هذا المتصفح فقط. اتركه فارغًا لفصل الربط.',owner:'اسم الحساب (Owner)',repo:'اسم المستودع (Repository)',branch:'الفرع (Branch)',token:'التوكن (Token)',ghok:'تم الحفظ على GitHub، سيظهر للطلاب خلال دقيقة تقريبًا',nowrite:'لا تملك صلاحية الرفع أو التعديل أونلاين',stats:'الإحصائيات',totalVisits:'مرات فتح الموقع',uniqueVisitors:'زوار الموقع',onlineNow:'متصل الآن',fileStats:'إحصائيات المحتوى',fileOpens:'مرة فتح',fileDownloads:'مرة تنزيل',noFiles:'لا يوجد محتوى بعد',loading:'جارٍ التحميل…',statsNote:'الإحصائيات موحّدة وتشمل كل من فتح الموقع من أي جهاز.',lastUpd:'آخر تحديث',cached:'تعذّر الاتصال بالعدّاد، المعروض إحصائيات هذا الجهاز فقط.',totalOpens:'مرات فتح المحتوى',refresh:'تحديث',latest:'الأحدث',setToken:'لتفعيل الإحصائيات عبر GitHub أضف التوكن من قائمة النسخ الاحتياطي.',empty:'فارغ'},
-en:{title:'Geomathics',search:'Search subjects, files and videos',subjects:'Subjects',addSubject:'Add subject',editSubject:'Edit subject',name:'Subject name',desc:'Description (optional)',color:'Color',icon:'Icon',save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',delSubject:'Delete this subject and all its content (%n)?',delItem:'Delete this item?',addRes:'Add content',file:'File',video:'Video',link:'Link',note:'Note',resTitle:'Title',url:'URL',pick:'Choose a file',versions:'Versions',version:'Version',verLabel:'Version name (shown to student)',addVer:'Add version',chooseVer:'Choose which version to open',noSubjects:'No subjects yet. Add your first one to begin.',noSubjectsS:'No subjects yet.',noRes:'This subject has no content yet.',all:'All',back:'All subjects',admin:'Admin mode',student:'Student view',exp:'Export backup (JSON)',imp:'Import backup',imported:'Data imported',bad:'Invalid backup file',results:'Search results',none:'No matches',open:'Open',download:'Download',site:'Open on site',big:'File is too large (20 MB limit online)',items:'items',noPrev:'No preview for this type. Download the file to open it.',need:'Choose a file or enter a URL',ok:'Confirm',text:'Text',up:'Move up',dn:'Move down',close:'Close',saved:'Saved',vurl:'YouTube or Vimeo link, or upload a video file',backup:'Backup',pw:'Admin password',wrong:'Wrong password',unlock:'Unlock',ghHelp:'Create a fine-grained token with Contents: Read and write on this repository only. It is stored in this browser only. Leave it empty to disconnect.',owner:'Owner',repo:'Repository',branch:'Branch',token:'Token',ghok:'Saved to GitHub. Students will see it in about a minute.',nowrite:'You do not have permission to upload or edit online',stats:'Statistics',totalVisits:'Site opens',uniqueVisitors:'Unique visitors',onlineNow:'Online now',fileStats:'Content statistics',fileOpens:'opens',fileDownloads:'downloads',noFiles:'No content yet',loading:'Loading…',statsNote:'Stats are shared and include everyone who opened the site, on any device.',lastUpd:'Last updated',cached:'Could not reach the counter; showing stats of this device only.',totalOpens:'Content opens',refresh:'Refresh',latest:'Latest',setToken:'To enable GitHub-backed stats, set a token from the Backup menu.',empty:'Empty'}};
+const L={ar:{title:'Geomathics',search:'ابحث في المواد والملفات والفيديوهات',subjects:'المواد',addSubject:'إضافة مادة',editSubject:'تعديل المادة',name:'اسم المادة',desc:'وصف (اختياري)',color:'اللون',icon:'الأيقونة',save:'حفظ',cancel:'إلغاء',del:'حذف',edit:'تعديل',delSubject:'حذف المادة وكل محتوياتها (%n)؟',delItem:'حذف هذا العنصر؟',addRes:'إضافة محتوى',file:'ملف',video:'فيديو',link:'رابط',note:'ملاحظة',resTitle:'العنوان',url:'الرابط',pick:'اختر ملفًا',versions:'النسخ',version:'نسخة',verLabel:'اسم النسخة (يظهر للطالب)',addVer:'إضافة نسخة',chooseVer:'اختر النسخة التي تريد فتحها',noSubjects:'لا توجد مواد بعد. أضف أول مادة للبدء.',noSubjectsS:'لا توجد مواد بعد.',noRes:'لا يوجد محتوى في هذه المادة.',all:'الكل',back:'كل المواد',admin:'وضع المشرف',student:'عرض الطالب',exp:'تصدير نسخة احتياطية (JSON)',imp:'استيراد نسخة احتياطية',imported:'تم استيراد البيانات',bad:'الملف غير صالح',results:'نتائج البحث',none:'لا توجد نتائج مطابقة',open:'فتح',download:'تنزيل',site:'فتح في الموقع',big:'الملف كبير جدًا (الحد 20 إلى 25 ميجابايت أونلاين)',items:'عنصر',noPrev:'لا توجد معاينة لهذا النوع. نزّل الملف لفتحه.',need:'اختر ملفًا أو أدخل رابطًا',ok:'تأكيد',text:'النص',up:'تحريك لأعلى',dn:'تحريك لأسفل',close:'إغلاق',saved:'تم الحفظ',vurl:'رابط يوتيوب أو فيميو، أو ارفع ملف فيديو',backup:'النسخ الاحتياطي',pw:'كلمة مرور المشرف',wrong:'كلمة المرور غير صحيحة',unlock:'دخول',ghHelp:'أنشئ Fine-grained token بصلاحية Contents: Read and write على هذا المستودع فقط. يُحفظ في هذا المتصفح فقط. اتركه فارغًا لفصل الربط.',owner:'اسم الحساب (Owner)',repo:'اسم المستودع (Repository)',branch:'الفرع (Branch)',token:'التوكن (Token)',ghok:'تم الحفظ على GitHub، سيظهر للطلاب خلال دقيقة تقريبًا',nowrite:'لا تملك صلاحية الرفع أو التعديل أونلاين',stats:'الإحصائيات',totalVisits:'مرات فتح الموقع',uniqueVisitors:'زوار الموقع',onlineNow:'متصل الآن',fileStats:'إحصائيات المحتوى',fileOpens:'مرة فتح',fileDownloads:'مرة تنزيل',noFiles:'لا يوجد محتوى بعد',loading:'جارٍ التحميل…',statsNote:'الإحصائيات موحّدة وتشمل كل من فتح الموقع من أي جهاز.',lastUpd:'آخر تحديث',cached:'تعذّر الاتصال بالعدّاد، المعروض إحصائيات هذا الجهاز فقط.',totalOpens:'مرات فتح المحتوى',refresh:'تحديث',latest:'الأحدث',setToken:'لتفعيل الإحصائيات عبر GitHub أضف التوكن من قائمة النسخ الاحتياطي.',empty:'فارغ',upPrep:'جارٍ التجهيز…',upLeft:'المتبقي تقريبًا',sec:'ث',min:'د',upPub:'جارٍ نشر التغييرات للطلاب…',upDone:'تم الرفع بنجاح ✓',upCancel:'إلغاء الرفع',upCancelled:'تم إلغاء الرفع',upFail:'فشل الرفع',dlPrep:'جارٍ بدء التنزيل…',dlStart:'بدأ التنزيل ✓',dlFail:'تعذّر التنزيل، حاول مرة أخرى'},
+en:{title:'Geomathics',search:'Search subjects, files and videos',subjects:'Subjects',addSubject:'Add subject',editSubject:'Edit subject',name:'Subject name',desc:'Description (optional)',color:'Color',icon:'Icon',save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',delSubject:'Delete this subject and all its content (%n)?',delItem:'Delete this item?',addRes:'Add content',file:'File',video:'Video',link:'Link',note:'Note',resTitle:'Title',url:'URL',pick:'Choose a file',versions:'Versions',version:'Version',verLabel:'Version name (shown to student)',addVer:'Add version',chooseVer:'Choose which version to open',noSubjects:'No subjects yet. Add your first one to begin.',noSubjectsS:'No subjects yet.',noRes:'This subject has no content yet.',all:'All',back:'All subjects',admin:'Admin mode',student:'Student view',exp:'Export backup (JSON)',imp:'Import backup',imported:'Data imported',bad:'Invalid backup file',results:'Search results',none:'No matches',open:'Open',download:'Download',site:'Open on site',big:'File is too large (20 MB limit online)',items:'items',noPrev:'No preview for this type. Download the file to open it.',need:'Choose a file or enter a URL',ok:'Confirm',text:'Text',up:'Move up',dn:'Move down',close:'Close',saved:'Saved',vurl:'YouTube or Vimeo link, or upload a video file',backup:'Backup',pw:'Admin password',wrong:'Wrong password',unlock:'Unlock',ghHelp:'Create a fine-grained token with Contents: Read and write on this repository only. It is stored in this browser only. Leave it empty to disconnect.',owner:'Owner',repo:'Repository',branch:'Branch',token:'Token',ghok:'Saved to GitHub. Students will see it in about a minute.',nowrite:'You do not have permission to upload or edit online',stats:'Statistics',totalVisits:'Site opens',uniqueVisitors:'Unique visitors',onlineNow:'Online now',fileStats:'Content statistics',fileOpens:'opens',fileDownloads:'downloads',noFiles:'No content yet',loading:'Loading…',statsNote:'Stats are shared and include everyone who opened the site, on any device.',lastUpd:'Last updated',cached:'Could not reach the counter; showing stats of this device only.',totalOpens:'Content opens',refresh:'Refresh',latest:'Latest',setToken:'To enable GitHub-backed stats, set a token from the Backup menu.',empty:'Empty',upPrep:'Preparing…',upLeft:'about',sec:'s',min:'m',upPub:'Publishing changes for students…',upDone:'Upload complete ✓',upCancel:'Cancel upload',upCancelled:'Upload cancelled',upFail:'Upload failed',dlPrep:'Starting download…',dlStart:'Download started ✓',dlFail:'Download failed, please try again'}};
 const COL=['#f0b95b','#5fcfa4','#7aa7ff','#ef7d8e','#b490f0','#5fd0e6'];
 const ICO=['📘','🧮','🔎','🌍','💻','📈','📜','⚖️','🩺','📐'];
 const TI={file:'📄',video:'▶️',link:'🔗',note:'📝'};
@@ -256,7 +270,7 @@ function migrate(subjects){
 }
 const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('studyhub',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function load(){try{const d=await idb();return await new Promise((r,j)=>{const q=d.transaction('k').objectStore('k').get('s');q.onsuccess=()=>r(q.result);q.onerror=()=>j()})}catch(e){try{return JSON.parse(localStorage.getItem('sh_s'))}catch(e){return null}}}
-async function save(){if(!ref&&gh){ghQ=ghQ.then(()=>ghPut('data.json',btoa(unescape(encodeURIComponent(JSON.stringify({subjects:S.subjects}))))).then(()=>toast(t('ghok'))).catch(e=>toast('GitHub: '+(e.message||'error'),9000)));return}
+async function save(){if(!ref&&gh){const pr=ghQ.then(()=>ghPut('data.json',btoa(unescape(encodeURIComponent(JSON.stringify({subjects:S.subjects}))))).then(()=>{toast(t('ghok'));return true}).catch(e=>{toast('GitHub: '+(e.message||'error'),9000);return false}));ghQ=pr;return pr}
   if(ref){try{await ref.set(JSON.parse(JSON.stringify({subjects:S.subjects})))}catch(e){toast(t('nowrite'))}return}
   try{const d=await idb();d.transaction('k','readwrite').objectStore('k').put(S,'s')}catch(e){try{localStorage.setItem('sh_s',JSON.stringify(S))}catch(e){toast('Storage full')}}}
 function prefs(w){
@@ -291,15 +305,81 @@ function verInfo(v){
   else if(mime.startsWith('audio/')||['mp3','wav','ogg','m4a'].includes(ext))ic='🎵';
   return {ic,ext:ext?ext.toUpperCase():'',size:verSize(v)};
 }
+const DLB={el:null,tm:0,sup:typeof HTMLElement!=='undefined'&&'showPopover' in HTMLElement.prototype,
+  mk(){if(this.el)return this.el;const e=document.createElement('div');e.className='dlbar';e.setAttribute('role','status');e.setAttribute('aria-live','polite');
+    e.innerHTML='<div class="upTop"><b class="upName"></b><span class="upPct"></span></div><div class="upTrack"><i class="upFill"></i></div><div class="upInfo"></div>';
+    if(this.sup)e.setAttribute('popover','manual');else e.style.display='none';
+    document.body.appendChild(e);return this.el=e},
+  show(name,info,pct,fresh){const e=this.mk();clearTimeout(this.tm);
+    if(fresh){e.classList.remove('err');if(this.sup){try{e.hidePopover()}catch(x){}}}
+    e.querySelector('.upName').textContent=name;e.querySelector('.upInfo').textContent=info||'';
+    e.classList.toggle('ind',pct==null);e.querySelector('.upPct').textContent=pct==null?'':pct+'%';e.querySelector('.upFill').style.width=(pct||0)+'%';
+    if(this.sup){try{if(!e.matches(':popover-open'))e.showPopover()}catch(x){}}else e.style.display='grid'},
+  hide(ms){clearTimeout(this.tm);this.tm=setTimeout(()=>{const e=this.el;if(!e)return;if(this.sup){try{e.hidePopover()}catch(x){}}else e.style.display='none'},ms||0)}
+};
 async function saveFile(name,blob){let d=null;try{d=await claude.use('downloads')}catch(e){}
   if(d){try{await d.save({filename:name,data:blob});return}catch(e){if(e&&e.code==='declined')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+const fmtT=x=>{x=Math.max(1,Math.ceil(x));return x<60?x+' '+t('sec'):Math.floor(x/60)+' '+t('min')+(x%60?' '+(x%60)+' '+t('sec'):'')};
+const cancelErr=()=>Object.assign(new Error('cancelled'),{cancelled:true});
+const UP={active:false,total:1,done:0,cur:0,curSize:0,idx:0,n:0,t0:0,phase:'up',label:'',cancelled:false,uploaded:[],xhr:null,reader:null,box:null,end:null,
+  _bu:e=>{e.preventDefault();e.returnValue=''},
+  begin(files){this.total=files.reduce((a,f)=>a+f.size,0)||1;this.done=0;this.cur=0;this.curSize=0;this.idx=0;this.n=files.length;this.t0=Date.now();this.cancelled=false;this.uploaded=[];this.phase='up';this.label=t('upPrep');this.active=true;this.mount();window.addEventListener('beforeunload',this._bu);this.paint()},
+  mount(){const f=$('#f');if(!f)return;const old=$('#upBox');if(old)old.remove();
+    const b=document.createElement('div');b.id='upBox';b.className='upbox';b.setAttribute('role','status');b.setAttribute('aria-live','polite');
+    b.innerHTML='<div class="upTop"><b class="upName"></b><span class="upPct"></span></div><div class="upTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i class="upFill"></i></div><div class="upInfo"></div><div class="end"><button type="button" class="btn dg" id="upCancel">'+esc(t('upCancel'))+'</button></div>';
+    const end=f.querySelector(':scope > .end');f.insertBefore(b,end);end.hidden=true;
+    [...f.children].forEach(c=>{if(c!==b&&c!==end){c.style.pointerEvents='none';c.style.opacity='.5'}});
+    b.querySelector('#upCancel').onclick=()=>UP.cancel();this.box=b;this.end=end},
+  startFile(fl){this.curSize=fl.size;this.cur=0;this.idx++;this.label=(this.n>1?this.idx+'/'+this.n+' · ':'')+fl.name;if(this.box)this.box.classList.toggle('ind',!!ref);this.paint()},
+  set(fr){this.cur=Math.min(1,Math.max(0,fr))*this.curSize;this.paint()},
+  fileDone(){this.done+=this.curSize;this.cur=0;this.paint()},
+  paint(){const b=this.box;if(!b)return;
+    const up=Math.min(1,(this.done+this.cur)/this.total);
+    const p=this.phase==='done'?100:this.phase==='pub'?98:Math.round(up*95);
+    b.querySelector('.upName').textContent=this.label;
+    b.querySelector('.upPct').textContent=p+'%';
+    b.querySelector('.upFill').style.width=p+'%';
+    b.querySelector('.upTrack').setAttribute('aria-valuenow',p);
+    let info='';
+    if(this.phase==='up'){info=fmtSize(Math.round(up*this.total))+' / '+fmtSize(this.total);const el=(Date.now()-this.t0)/1000;if(el>1.5&&up>0.03)info+=' · '+t('upLeft')+' '+fmtT(el*(1-up)/up)}
+    else if(this.phase==='pub')info=t('upPub');
+    else if(this.phase==='done')info=t('upDone');
+    b.querySelector('.upInfo').textContent=info},
+  cancel(){this.cancelled=true;try{this.xhr&&this.xhr.abort()}catch(e){}try{this.reader&&this.reader.abort()}catch(e){}},
+  publish(){this.phase='pub';this.label=t('upPub');this.box&&(this.box.classList.remove('ind'),this.box.querySelector('#upCancel').parentNode.hidden=true);this.paint()},
+  ui(){this.active=false;window.removeEventListener('beforeunload',this._bu);const f=$('#f');if(this.end)this.end.hidden=false;if(f)[...f.children].forEach(c=>{if(c.id!=='upBox'){c.style.pointerEvents='';c.style.opacity=''}})},
+  fail(err){const c=this.cancelled||(err&&err.cancelled);this.uploaded.forEach(a=>dropAsset(a));this.uploaded=[];this.ui();
+    if(this.box){this.box.classList.remove('ind');this.box.classList.add('err');this.box.querySelector('.upInfo').textContent=c?t('upCancelled'):t('upFail')+': '+((err&&err.message)||'');this.box.querySelector('#upCancel').parentNode.hidden=true}
+    else toast(c?t('upCancelled'):(err&&err.message)||t('upFail'),6000)},
+  async finish(ok){if(ok){this.phase='done';this.paint();await new Promise(r=>setTimeout(r,700))}this.ui()}
+};
+const readB64=(f,onProg)=>new Promise((res,rej)=>{const r=new FileReader();UP.reader=r;r.onprogress=e=>{if(e.lengthComputable&&onProg)onProg(e.loaded/e.total)};r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(r.error||new Error('read error'));r.onabort=()=>rej(cancelErr());r.readAsDataURL(f)});
+function ghXhrPut(p,b64,onProg){return new Promise((res,rej)=>{
+  const x=new XMLHttpRequest();UP.xhr=x;
+  x.open('PUT',ghU(p));x.setRequestHeader('Authorization','Bearer '+gh.t);x.setRequestHeader('Accept','application/vnd.github+json');x.setRequestHeader('Content-Type','application/json');
+  x.upload.onprogress=e=>{if(e.lengthComputable&&onProg)onProg(e.loaded/e.total)};
+  x.onload=()=>{if(x.status>=200&&x.status<300)return res();let m='';try{m=JSON.parse(x.responseText).message}catch(e){}const er=new Error(x.status+' '+(m||''));er.status=x.status;rej(er)};
+  x.onerror=()=>{const er=new Error('Network error');er.net=true;rej(er)};
+  x.onabort=()=>rej(cancelErr());
+  x.send(JSON.stringify({message:'upload '+p,content:b64,branch:gh.b}))})}
+async function ghUpload(p,b64,onProg){let err;
+  for(let a=0;a<3;a++){
+    if(UP.cancelled)throw cancelErr();
+    try{await ghXhrPut(p,b64,onProg);return}
+    catch(e){err=e;if(e.cancelled||!(e.net||e.status>=500||e.status===409||e.status===429))throw e;await new Promise(r=>setTimeout(r,1000*(a+1)));if(onProg)onProg(0)}}
+  throw err}
 async function uploadFile(fl){
   if(fl.size>(ref?20e6:gh?25e6:30e6)) throw new Error(t('big'));
   const o={fname:fl.name,mime:fl.type||'application/octet-stream',size:fl.size};
+  const on=UP.active;if(on)UP.startFile(fl);
   if(ref){const as=await claude.use('assets');if(!as)throw new Error(t('nowrite'));const r=await as.upload(fl);o.url=r.url;o.asset=r.id}
-  else if(gh){const pth='files/'+uid()+'-'+fl.name.replace(/[^\w.\-]+/g,'_');await ghPut(pth,(await readFile(fl)).split(',')[1]);o.url=pth;o.asset=pth}
+  else if(gh){const pth='files/'+uid()+'-'+fl.name.replace(/[^\w.\-]+/g,'_');
+    const b64=await readB64(fl,x=>{if(on)UP.set(x*.1)});
+    await ghUpload(pth,b64,x=>{if(on)UP.set(.1+.9*x)});
+    o.url=pth;o.asset=pth}
   else{o.data=await readFile(fl)}
+  if(on){if(o.asset)UP.uploaded.push(o.asset);UP.fileDone();if(UP.cancelled)throw cancelErr()}
   return o;
 }
 function dropAsset(id){if(!id)return;if(gh)ghDel(id).catch(()=>{});else if(typeof claude!=='undefined')claude.use('assets').then(a=>a&&a.delete(id)).catch(()=>{})}
@@ -338,7 +418,7 @@ function apply(){
 }
 const dlg=h=>{const d=$('#dlg');d.innerHTML='<div class="in">'+h+'</div>';if(!d.open)d.showModal()};
 $('#dlg').addEventListener('close',()=>{blobUrl.l.forEach(URL.revokeObjectURL);blobUrl.l=[];$('#dlg').innerHTML=''});
-document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d&&!UP.active)d.close()});d.addEventListener('cancel',e=>{if(UP.active)e.preventDefault()})});
 const ask=m=>new Promise(r=>{const d=$('#ask');d.innerHTML=`<div class="in"><p style="margin:0">${esc(m)}</p><div class="end"><button class="btn" id="n">${t('cancel')}</button><button class="btn pri dg" id="y" style="color:var(--ai)">${t('ok')}</button></div></div>`;d.showModal();$('#n').onclick=()=>{d.close();r(false)};$('#y').onclick=()=>{d.close();r(true)};d.onclose=()=>r(false)});
 const foot=`<div class="end"><button type="button" class="btn" data-act="close">${'%c'}</button><button class="btn pri">${'%s'}</button></div>`;
 function subForm(id){const s=sub(id)||{name:'',desc:'',color:COL[0],icon:ICO[0]};
@@ -410,6 +490,9 @@ function itemForm(sid,id){
     const o={id:it.id||uid(),type:ty,title:f.ttl.value.trim()};
     const fl=f.file?f.file.files[0]:null;
     const u=f.url?f.url.value.trim():'';
+    if(UP.active)return;
+    const _files=[];if(ty==='video'&&fl)_files.push(fl);if(ty==='file')versions.forEach(v=>{if(v.newFile)_files.push(v.newFile)});
+    if(_files.length){if(_files.some(x=>x.size>(ref?20e6:gh?25e6:30e6)))return toast(t('big'));UP.begin(_files)}
     const oldAssets=new Set();
     if(it.asset) oldAssets.add(it.asset);
     if(it.asset2) oldAssets.add(it.asset2);
@@ -420,7 +503,7 @@ function itemForm(sid,id){
       o.url=/^https?:\/\//i.test(u)?u:'https://'+u;
       o.title=o.title||o.url.replace(/^https?:\/\//,'');
     } else if(ty==='video'){
-      if(fl){try{Object.assign(o,await uploadFile(fl))}catch(err){return toast(err.message)}o.title=o.title||fl.name}
+      if(fl){try{Object.assign(o,await uploadFile(fl))}catch(err){return UP.fail(err)}o.title=o.title||fl.name}
       else if(u){o.url=/^https?:\/\//i.test(u)?u:'https://'+u;o.title=o.title||o.url.replace(/^https?:\/\//,'')}
       else if(it.type==='video'&&(it.data||it.url)){Object.assign(o,{data:it.data,asset:it.asset,fname:it.fname,mime:it.mime,url:it.url});o.title=o.title||it.title}
       else return toast(t('need'));
@@ -428,7 +511,7 @@ function itemForm(sid,id){
       const processed=[];
       for(const v of versions){
         const nv={id:v.id||uid(),label:(v.label||'').trim()};
-        if(v.newFile){try{Object.assign(nv,await uploadFile(v.newFile))}catch(err){return toast(err.message)}}
+        if(v.newFile){try{Object.assign(nv,await uploadFile(v.newFile))}catch(err){return UP.fail(err)}}
         else if(v.data||v.url){nv.data=v.data;nv.asset=v.asset;nv.url=v.url;nv.fname=v.fname;nv.mime=v.mime;nv.size=v.size}
         else continue;
         processed.push(nv);
@@ -444,6 +527,7 @@ function itemForm(sid,id){
     if(o.asset) newAssets.add(o.asset);
     if(Array.isArray(o.versions)) o.versions.forEach(v=>{if(v.asset) newAssets.add(v.asset)});
     for(const a of oldAssets){ if(!newAssets.has(a)) dropAsset(a); }
+    if(UP.active){UP.publish();const ok=await save();await UP.finish(ok!==false);$('#dlg').close();render();return}
     save();$('#dlg').close();render();
   };
 }
@@ -677,22 +761,29 @@ const A={
  async dl(id,verId){
     const [,it]=findItem(id);if(!it)return;
     let v=null;
-    if(it.type==='file'&&Array.isArray(it.versions)){
-      v=verId?it.versions.find(x=>x.id===verId):it.versions[0];
-    }
+    if(it.type==='file'&&Array.isArray(it.versions)){v=verId?it.versions.find(x=>x.id===verId):it.versions[0]}
     const data=v?v.data:it.data;
     const url=v?v.url:it.url;
-    const fname=v?v.fname:it.fname;
+    const name=(v?v.fname:it.fname)||it.title;
     const mime=v?v.mime:it.mime;
     const src=data||url;
     if(!src) return;
-    const r=await fetch(src).catch(()=>null);
-    let bl;
-    if(r) bl=await r.blob();
-    else if(data) bl=new Blob([Uint8Array.from(atob(data.split(',')[1]),c=>c.charCodeAt(0))],{type:mime});
-    if(!bl) return;
+    DLB.show(name,t('dlPrep'),null,true);
     AN.trackDownload(id, v?v.id:undefined);
-    saveFile(fname||it.title,bl);
+    try{
+      if(data){await saveFile(name,dataBlob(data));DLB.show(name,t('dlStart'),100);return DLB.hide(1800)}
+      const abs=new URL(src,location.href);
+      if(abs.origin===location.origin&&typeof claude==='undefined'){
+        const a=document.createElement('a');a.href=abs.href;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+        DLB.show(name,t('dlStart'),100);return DLB.hide(2200)}
+      const r=await fetch(abs.href);if(!r.ok)throw new Error(r.status);
+      const total=+r.headers.get('content-length')||0;let bl;
+      if(r.body&&r.body.getReader){const rd=r.body.getReader(),ch=[];let got=0;
+        for(;;){const x=await rd.read();if(x.done)break;ch.push(x.value);got+=x.value.length;DLB.show(name,fmtSize(got)+(total?' / '+fmtSize(total):''),total?Math.round(got/total*100):null)}
+        bl=new Blob(ch,{type:mime||r.headers.get('content-type')||''})}
+      else bl=await r.blob();
+      await saveFile(name,bl);DLB.show(name,t('dlStart'),100);DLB.hide(1800)
+    }catch(e){DLB.show(name,t('dlFail'),0);DLB.el.classList.add('err');DLB.hide(4500)}
   },
  close(){$('#dlg').close()},
  backup(){backup()},
